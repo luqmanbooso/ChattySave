@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "ChattySave",
+  "version": "1.0",
+  "description": "Automatically save ChatGPT chat pages for easy access",
+  "icons": {
+    "128": "logo.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ChattySave"
+  },
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ]
+}

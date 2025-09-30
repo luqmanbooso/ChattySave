@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ChattySave</title>
+  <style>
+    body {
+      width: 380px;
+      min-height: 200px;
+      padding: 15px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #e0e0e0;
+      border-radius: 12px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      margin-right: 10px;
+    }
+
+    h3 {
+      margin: 0;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background: #2d2d2d;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #404040;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      border-bottom: 1px solid #404040;
+      transition: background-color 0.2s ease;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    li:hover {
+      background-color: #3a3a3a;
+    }
+
+    .chat-link {
+      flex: 1;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .pinned {
+      color: #ff6b6b;
+      font-weight: 600;
+    }
+
+    button {
+      margin-left: 8px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .pin {
+      background: #4caf50;
+      color: white;
+    }
+
+    .pin:hover {
+      background: #45a049;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .unpin {
+      background: #ff9800;
+      color: white;
+    }
+
+    .unpin:hover {
+      background: #e68900;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .rename {
+      background: #2196f3;
+      color: white;
+    }
+
+    .rename:hover {
+      background: #1976d2;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .no-chats {
+      color: #888;
+      font-style: italic;
+      text-align: center;
+      padding: 40px 20px;
+      background: #2d2d2d;
+      border-radius: 8px;
+      margin: 0;
+      border: 1px solid #404040;
+    }
+
+    /* Scrollbar styling */
+    ul::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ul::-webkit-scrollbar-track {
+      background: #1a1a1a;
+      border-radius: 4px;
+    }
+
+    ul::-webkit-scrollbar-thumb {
+      background: #555;
+      border-radius: 4px;
+    }
+
+    ul::-webkit-scrollbar-thumb:hover {
+      background: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="logo.png" alt="ChattySave Logo" class="logo">
+    <h3>Saved ChatGPT Chats</h3>
+  </div>
+  <ul id="chatList">
+    <li class="no-chats">No chats saved yet.</li>
+  </ul>
+  <script src="popup.js"></script>
+</body>
+</html>
